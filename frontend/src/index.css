@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-dot {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.msg-enter {
+    animation: fadeInUp 0.3s ease forwards;
+}
+
+.typing-dot {
+    animation: pulse-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+.heartbeat {
+    animation: heartbeat 1.5s ease infinite;
+}
+
+.gradient-bg {
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 30%, #ede9fe 70%, #ddd6fe 100%);
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.msg-bubble-ai {
+    background: linear-gradient(135deg, #ffffff, #fdf4ff);
+    border: 1px solid rgba(216, 180, 254, 0.4);
+}
+
+.msg-bubble-user {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+}
+
+.send-btn {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    transition: all 0.2s ease;
+}
+.send-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #6d28d9, #db2777);
+    transform: scale(1.03);
+}
+.send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.lang-btn-active {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: white;
+}
+
+.voice-btn {
+    transition: all 0.2s ease;
+}
+.voice-btn:hover { transform: scale(1.05); }
+
+.scrollbar-thin::-webkit-scrollbar { width: 4px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(167,139,250,0.4); border-radius: 4px; }
+
+.avatar-ring {
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.4), 0 0 0 6px rgba(236, 72, 153, 0.15);
+}
